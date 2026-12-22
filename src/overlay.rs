@@ -1,11 +1,11 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use gtk4::gdk::{self, Key};
+use gtk4::gdk::Key;
 use gtk4::prelude::*;
 use gtk4::{
-    Align, Application, ApplicationWindow, Box as GtkBox, Button, CssProvider, DrawingArea,
-    EventControllerKey, GestureDrag, Label, Orientation, Overlay,
+    Align, Application, ApplicationWindow, Box as GtkBox, Button, DrawingArea, EventControllerKey,
+    GestureDrag, Label, Orientation, Overlay,
 };
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 
@@ -31,7 +31,7 @@ impl Selection {
 }
 
 pub fn show_region_overlay(app: &Application, frame: CapturedFrame) {
-    load_theme();
+    let _theme = slick_theme::install_and_watch(include_str!("style.css"));
 
     let window = ApplicationWindow::builder()
         .application(app)
@@ -278,35 +278,4 @@ fn rounded_rect(cr: &gtk4::cairo::Context, x: f64, y: f64, w: f64, h: f64, r: f6
     cr.arc(x + r, y + h - r, r, 90.0 * d, 180.0 * d);
     cr.arc(x + r, y + r, r, 180.0 * d, 270.0 * d);
     cr.close_path();
-}
-
-fn load_theme() {
-    let base = std::env::var_os("XDG_CONFIG_HOME")
-        .map(std::path::PathBuf::from)
-        .unwrap_or_else(|| {
-            std::env::var_os("HOME")
-                .map(std::path::PathBuf::from)
-                .unwrap_or_default()
-                .join(".config")
-        });
-    let is_light = std::fs::read_to_string(base.join("slickos/theme"))
-        .unwrap_or_default()
-        .trim()
-        == "light";
-    if let Some(settings) = gtk4::Settings::default() {
-        settings.set_gtk_application_prefer_dark_theme(!is_light);
-    }
-    let provider = CssProvider::new();
-    provider.load_from_string(if is_light {
-        include_str!("style_light.css")
-    } else {
-        include_str!("style.css")
-    });
-    if let Some(display) = gdk::Display::default() {
-        gtk4::style_context_add_provider_for_display(
-            &display,
-            &provider,
-            gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
-    }
 }

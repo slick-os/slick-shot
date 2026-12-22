@@ -738,8 +738,16 @@ dependencies = [
  "gtk4",
  "gtk4-layer-shell",
  "libc",
+ "slick-theme",
  "wayland-client",
  "wayland-protocols-wlr",
+]
+
+[[package]]
+name = "slick-theme"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
 ]
 
 [[package]]
