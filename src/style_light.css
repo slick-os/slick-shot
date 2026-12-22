@@ -32,8 +32,8 @@ window.slick-shot-window.background {
 }
 
 .shot-btn.active {
-    background-color: rgba(10, 132, 255, 0.16);
-    border-color: rgba(10, 132, 255, 0.45);
+    background-color: rgba(15, 23, 42, 0.10);
+    border-color: rgba(15, 23, 42, 0.22);
 }
 
 .shot-btn.cancel:hover {

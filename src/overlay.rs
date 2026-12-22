@@ -93,8 +93,8 @@ pub fn show_region_overlay(app: &Application, frame: CapturedFrame) {
                 let _ = cr.paint();
                 cr.restore().ok();
 
-                // Border matching SlickOS accent
-                cr.set_source_rgba(0.49, 0.83, 0.99, 0.95);
+                // Border matching SlickOS glass style
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.88);
                 cr.set_line_width(1.5);
                 cr.rectangle(rx + 0.5, ry + 0.5, rw - 1.0, rh - 1.0);
                 let _ = cr.stroke();
@@ -110,7 +110,7 @@ pub fn show_region_overlay(app: &Application, frame: CapturedFrame) {
                 );
                 cr.set_font_size(12.0);
                 if let Ok(ext) = cr.text_extents(&text) {
-                    let pad_x = 8.0;
+                    let pad_x = 10.0;
                     let box_w = ext.width() + pad_x * 2.0;
                     let box_h = 24.0;
                     let bx = rx;
@@ -119,9 +119,13 @@ pub fn show_region_overlay(app: &Application, frame: CapturedFrame) {
                     } else {
                         ry + 6.0
                     };
-                    cr.set_source_rgba(0.06, 0.09, 0.16, 0.86);
-                    rounded_rect(cr, bx, by, box_w, box_h, 8.0);
+                    cr.set_source_rgba(0.06, 0.09, 0.16, 0.80);
+                    rounded_rect(cr, bx, by, box_w, box_h, 12.0);
                     let _ = cr.fill();
+                    cr.set_source_rgba(1.0, 1.0, 1.0, 0.26);
+                    cr.set_line_width(1.0);
+                    rounded_rect(cr, bx + 0.5, by + 0.5, box_w - 1.0, box_h - 1.0, 12.0);
+                    let _ = cr.stroke();
                     cr.set_source_rgba(1.0, 1.0, 1.0, 0.96);
                     cr.move_to(bx + pad_x, by + 16.0);
                     let _ = cr.show_text(&text);
