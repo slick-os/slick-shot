@@ -1,0 +1,16 @@
+[package]
+name = "slick-shot"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "slick-shot"
+path = "src/main.rs"
+
+[dependencies]
+gtk4 = { version = "0.9", features = ["v4_14"] }
+gtk4-layer-shell = "0.4"
+wayland-client = "0.31"
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+chrono = "0.4"
+libc = "0.2"
